@@ -1,0 +1,31 @@
+# Prompt-Engineered Zero-Shot Classification Configuration
+
+model:
+  # CLIP model variant to use
+  # Options: RN50, RN101, RN50x4, RN50x16, RN50x64, ViT-B/32, ViT-B/16, ViT-L/14, ViT-L/14@336px
+  name: "ViT-B/32"
+  # Device to run on ("cuda", "cpu", or specific device like "cuda:0")
+  # Set to "auto" to automatically select cuda if available
+  device: "auto"
+
+dataset:
+  # Dataset to evaluate on: "imagenetv2", "imagenet", "cifar100", "custom"
+  name: "imagenetv2"
+  # Root directory for dataset downloads / storage
+  root: "~/.cache/clip-eval"
+  # Only used when dataset.name is "imagenet"
+  imagenet_root: null
+  # Only used when dataset.name is "custom" — path to a folder of images organized in subdirectories by class
+  custom_root: null
+
+dataloader:
+  batch_size: 32
+  num_workers: 2
+
+templates:
+  # Which template set to use: "full" (80 templates), "optimal7" (best 7 from forward selection)
+  preset: "full"
+
+evaluation:
+  # Top-k accuracy values to report
+  topk: [1, 5]
